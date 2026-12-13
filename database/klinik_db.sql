@@ -1,22 +1,3 @@
--- =====================================================================
---  KLINIK_DB : Sistem Informasi Klinik
---  DBMS      : PostgreSQL 12 atau lebih baru
---  Isi       : struktur tabel (CREATE + ALTER) dan data uji (INSERT)
---  Cara pakai: buka database klinik_db di pgAdmin > Query Tool,
---              buka file ini, lalu klik Execute (F5).
--- =====================================================================
-
--- Hapus tabel lama (urutan dari tabel anak ke tabel induk) agar file aman dijalankan ulang
-DROP TABLE IF EXISTS resep       CASCADE;
-DROP TABLE IF EXISTS pemeriksaan CASCADE;
-DROP TABLE IF EXISTS pendaftaran CASCADE;
-DROP TABLE IF EXISTS obat        CASCADE;
-DROP TABLE IF EXISTS pasien      CASCADE;
-DROP TABLE IF EXISTS dokter      CASCADE;
-DROP TABLE IF EXISTS poli        CASCADE;
-
-
-
 -- Tabel poli (unit pelayanan)
 CREATE TABLE poli (
     id_poli    INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
