@@ -1,0 +1,100 @@
+/* Tampilan aplikasi Klinik. Bootstrap 5 dipakai sebagai dasar, di sini hanya penyesuaian. */
+:root {
+    --ink: #1c2a2b;
+    --paper: #f3f6f5;
+    --pine: #0e5a58;
+    --pine-dark: #0a3f3e;
+    --pine-soft: #d9eeea;
+    --garis: #d6e0de;
+    --amber: #b86e00;
+    --alert: #b3372e;
+
+    --bs-primary: #0e5a58;
+    --bs-primary-rgb: 14, 90, 88;
+    --bs-link-color: #0e5a58;
+    --bs-link-color-rgb: 14, 90, 88;
+    --bs-link-hover-color: #0a3f3e;
+    --bs-body-color: #1c2a2b;
+    --bs-body-bg: #f3f6f5;
+}
+body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: var(--paper); }
+h1, h2, h3, h4, h5 { letter-spacing: -0.01em; }
+
+.btn-primary { --bs-btn-bg: #0e5a58; --bs-btn-border-color: #0e5a58; --bs-btn-hover-bg: #0a3f3e;
+    --bs-btn-hover-border-color: #0a3f3e; --bs-btn-active-bg: #0a3f3e; --bs-btn-active-border-color: #0a3f3e; }
+.btn-outline-primary { --bs-btn-color: #0e5a58; --bs-btn-border-color: #0e5a58; --bs-btn-hover-bg: #0e5a58;
+    --bs-btn-hover-border-color: #0e5a58; --bs-btn-active-bg: #0e5a58; }
+.form-control:focus, .form-select:focus { border-color: #0e5a58; box-shadow: 0 0 0 .2rem rgba(14, 90, 88, .18); }
+
+/* Kerangka */
+.app { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+.sidebar { background: var(--pine-dark); color: #dcebe8; padding: 1.25rem 1rem; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.brand { display: flex; gap: .75rem; align-items: center; color: #fff; text-decoration: none; margin-bottom: 1.75rem; }
+.brand strong { display: block; font-size: .98rem; line-height: 1.2; }
+.brand small { color: #9cc3bd; font-size: .78rem; }
+.brand-mark { width: 38px; height: 38px; border-radius: 10px; background: #fff; color: var(--pine);
+    display: grid; place-items: center; font-weight: 700; font-size: 1.7rem; line-height: 1; flex: none; }
+.nav-grup { font-size: .78rem; color: #8fb8b1; margin: 1.2rem .5rem .35rem; }
+.nav-item { display: block; padding: .5rem .75rem; border-radius: 8px; color: #dcebe8; text-decoration: none; font-size: .95rem; }
+.nav-item:hover { background: rgba(255,255,255,.08); color: #fff; }
+.nav-item.aktif { background: #fff; color: var(--pine-dark); font-weight: 600; }
+.konten { padding: 1.75rem 2rem 3rem; min-width: 0; }
+
+/* Judul halaman */
+.judul-halaman { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.judul-halaman h1 { font-size: 1.6rem; margin: 0; font-weight: 650; }
+.judul-halaman p { margin: .15rem 0 0; color: #5c6f6d; }
+
+/* Panel dan tabel */
+.panel { background: #fff; border: 1px solid var(--garis); border-radius: 12px; padding: 1.1rem 1.25rem; }
+.panel + .panel { margin-top: 1.25rem; }
+.panel h2 { font-size: 1.05rem; font-weight: 650; margin-bottom: .85rem; }
+.tabel { margin: 0; font-size: .92rem; }
+.tabel thead th { background: var(--pine-soft); color: var(--pine-dark); font-weight: 600; border-bottom: 0; white-space: nowrap; }
+.tabel td, .tabel th { vertical-align: middle; }
+.tabel-bungkus { overflow-x: auto; border: 1px solid var(--garis); border-radius: 10px; }
+.kosong { text-align: center; color: #6b7d7b; padding: 2rem 1rem; }
+
+/* Ringkasan di dashboard */
+.ringkas { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+.ringkas div { background: #fff; border: 1px solid var(--garis); border-radius: 12px; padding: .9rem 1.1rem; }
+.ringkas b { display: block; font-size: 1.7rem; line-height: 1.1; color: var(--pine-dark); font-variant-numeric: tabular-nums; }
+.ringkas span { color: #5c6f6d; font-size: .88rem; }
+.ringkas .sorot { background: var(--pine); border-color: var(--pine); }
+.ringkas .sorot b, .ringkas .sorot span { color: #fff; }
+
+.antrean-baris { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--garis); }
+.antrean-baris:last-child { border-bottom: 0; }
+.antrean-baris small { color: #5c6f6d; display: block; }
+
+.batang { height: 8px; background: var(--pine-soft); border-radius: 99px; overflow: hidden; }
+.batang i { display: block; height: 100%; background: var(--pine); border-radius: 99px; }
+
+/* Label status */
+.status { display: inline-block; padding: .15rem .6rem; border-radius: 99px; font-size: .8rem; font-weight: 600; }
+.status-menunggu  { background: #fdeccb; color: #7a4a00; }
+.status-diperiksa { background: #d6e6fb; color: #123f7a; }
+.status-selesai   { background: #d4efdc; color: #14562b; }
+.status-batal     { background: #f5d9d6; color: #7d2019; }
+
+.stok-tipis { color: var(--alert); font-weight: 600; }
+.angka { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+label.form-label { font-weight: 600; font-size: .9rem; }
+
+/* Layar kecil */
+@media (max-width: 991px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; }
+    .sidebar nav { display: flex; flex-wrap: wrap; gap: .25rem; }
+    .nav-grup { width: 100%; margin-top: .6rem; }
+    .konten { padding: 1.25rem 1rem 2.5rem; }
+}
+
+/* Cetak laporan: sembunyikan sidebar dan tombol */
+@media print {
+    .sidebar, .tidak-dicetak, .btn, .alert { display: none !important; }
+    .app { display: block; }
+    .konten { padding: 0; }
+    body { background: #fff; }
+    .panel { border: 0; padding: 0; break-inside: avoid; }
+}
